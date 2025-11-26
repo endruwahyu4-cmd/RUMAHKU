@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RUMAHKU - Platform Jual Beli & Sewa Properti</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #0066cc;
+            --dark-blue: #003d99;
+            --light-blue: #e6f0ff;
+            --accent-blue: #0052a3;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+        }
+
+        /* Header & Navigation */
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--dark-blue) 100%);
+            box-shadow: 0 2px 10px rgba(0, 102, 204, 0.2);
+            padding: 0.5rem 0;
+        }
+
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white !important;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .navbar-brand i {
+            font-size: 2rem;
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.9) !important;
+            margin: 0 0.5rem;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            color: white !important;
+            transform: translateY(-2px);
+        }
+
+        .btn-login {
+            background: white;
+            color: var(--primary-blue);
+            font-weight: 600;
+            border: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-login:hover {
+            background: var(--light-blue);
+            transform: scale(1.05);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--dark-blue) 100%);
+            color: white;
+            padding: 4rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transform: translate(100px, -100px);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            animation: slideInDown 0.8s ease;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .search-box {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr auto;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .search-box input, .search-box select {
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 0.95rem;
+        }
+
+        .btn-search {
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-search:hover {
+            background: var(--dark-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 102, 204, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .search-box {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+
+        /* Property Card */
+        .property-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .property-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 102, 204, 0.2);
+        }
+
+        .property-image {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .property-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .property-card:hover .property-image img {
+            transform: scale(1.1);
+        }
+
+        .property-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--primary-blue);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .property-body {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .property-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .property-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .property-location {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .property-specs {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .property-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: auto;
+        }
+
+        .btn-detail {
+            flex: 1;
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 0.7rem;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-detail:hover {
+            background: var(--dark-blue);
+        }
+
+        .btn-wishlist {
+            background: white;
+            border: 2px solid var(--primary-blue);
+            color: var(--primary-blue);
+            width: 45px;
+            height: 45px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .btn-wishlist:hover, .btn-wishlist.active {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--dark-blue);
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+        }
+
+        /* Filter & Sort */
+        .filter-section {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .filter-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .filter-group label {
+            font-weight: 600;
+            color: var(--dark-blue);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .filter-group select, .filter-group input {
+            width: 100%;
+            padding: 0.7rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 0.95rem;
+        }
+
+        /* Modal Dialog */
+        .modal-content {
+            border-radius: 10px;
+            border: none;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--dark-blue) 100%);
+            color: white;
+            border: none;
+        }
+
+        .modal-header .btn-close {
+            filter: brightness(0) invert(1);
+        }
+
+        .modal-title {
+            font-weight: 700;
+        }
+
+        .btn-primary {
+            background: var(--primary-blue);
+            border: none;
+            padding: 0.7rem 1.5rem;
+            font-weight: 600;
+        }
+
+        .btn-primary:hover {
+            background: var(--dark-blue);
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--dark-blue) 100%);
+            color: white;
+            padding: 3rem 0 1.5rem;
+            margin-top: 4rem;
+        }
+
+        .footer-section h5 {
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: white;
+            padding-left: 0.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: white;
+            color: var(--primary-blue);
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            padding-top: 2rem;
+            margin-top: 2rem;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Testimonial */
+        .testimonial-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 102, 204, 0.2);
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--primary-blue);
+            margin-top: 1rem;
+        }
+
+        .stars {
+            color: #ffc107;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Article Card */
+        .article-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .article-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 102, 204, 0.2);
+        }
+
+        .article-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .article-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .article-card:hover .article-image img {
+            transform: scale(1.1);
+        }
+
+        .article-body {
+            padding: 1.5rem;
+        }
+
+        .article-category {
+            display: inline-block;
+            background: var(--light-blue);
+            color: var(--primary-blue);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .article-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .article-excerpt {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* Tab Navigation */
+        .nav-tabs {
+            border-bottom: 2px solid var(--light-blue);
+        }
+
+        .nav-tabs .nav-link {
+            color: #666;
+            border: none;
+            border-bottom: 3px solid transparent;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .nav-tabs .nav-link.active {
+            color: var(--primary-blue);
+            background: transparent;
+            border-bottom-color: var(--primary-blue);
+        }
+
+        /* Animation */
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Utility */
+        .badge-new {
+            background: #28a745;
+        }
+
+        .badge-hot {
+            background: #dc3545;
+        }
+
+        .text-muted-small {
+            font-size: 0.85rem;
+            color: #999;
+        }
+
+        /* Dashboard */
+        .dashboard-section {
+            display: none;
+        }
+
+        .dashboard-section.active {
+            display: block;
+        }
+
+        .dashboard-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .loading.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#beranda">
+                <i class="fas fa-home"></i>RUMAHKU
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#beranda">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#properti">Properti</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#artikel">Artikel</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#tentang">Tentang</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#kontak">Kontak</a></li>
+                    <li class="nav-item ms-2">
+                        <button class="btn btn-login btn-sm" id="btnLogin">Login</button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="beranda" class="hero">
+        <div class="container hero-content">
+            <h1><i class="fas fa-search"></i> Cari Rumah Impianmu di RUMAHKU</h1>
+            <p>Platform terpercaya untuk jual, beli, dan sewa properti dengan ribuan pilihan rumah berkualitas</p>
+            
+            <div class="search-box">
+                <input type="text" id="searchLocation" placeholder="Lokasi (misal: Jakarta)" class="form-control">
+                <select id="searchType" class="form-control">
+                    <option value="">Tipe Properti</option>
+                    <option value="Rumah">Rumah</option>
+                    <option value="Apartemen">Apartemen</option>
+                    <option value="Kos">Kos</option>
+                    <option value="Ruko">Ruko</option>
+                </select>
+                <select id="searchStatus" class="form-control">
+                    <option value="">Status</option>
+                    <option value="Jual">Jual</option>
+                    <option value="Sewa">Sewa</option>
+                </select>
+                <button class="btn btn-search" onclick="searchProperties()">
+                    <i class="fas fa-search"></i> Cari
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Properties -->
+    <section id="properti" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title">Properti Unggulan</h2>
+            <p class="section-subtitle">Pilihan terbaik properti dari seluruh nusantara</p>
+
+            <!-- Filter -->
+            <div class="filter-section">
+                <div class="filter-group">
+                    <div>
+                        <label>Rentang Harga</label>
+                        <input type="range" id="priceRange" min="0" max="5000000000" step="100000000" class="form-range" value="2500000000">
+                        <small class="text-muted">Maksimal: Rp <span id="priceDisplay">2.500.000.000</span></small>
+                    </div>
+                    <div>
+                        <label>Lokasi</label>
+                        <input type="text" id="filterLocation" placeholder="Cari lokasi..." class="form-control">
+                    </div>
+                    <div>
+                        <label>Tipe Properti</label>
+                        <select id="filterType" class="form-control">
+                            <option value="">Semua Tipe</option>
+                            <option value="Rumah">Rumah</option>
+                            <option value="Apartemen">Apartemen</option>
+                            <option value="Kos">Kos</option>
+                            <option value="Ruko">Ruko</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Status</label>
+                        <select id="filterStatus" class="form-control">
+                            <option value="">Semua</option>
+                            <option value="Jual">Jual</option>
+                            <option value="Sewa">Sewa</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Sortir</label>
+                        <select id="sortBy" class="form-control">
+                            <option value="terbaru">Terbaru</option>
+                            <option value="termurah">Termurah</option>
+                            <option value="termahal">Termahal</option>
+                            <option value="populer">Populer</option>
+                        </select>
+                    </div>
+                    <div class="d-flex align-items-end">
+                        <button class="btn btn-primary w-100" onclick="applyFilters()">
+                            <i class="fas fa-filter"></i> Filter
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Properties Grid -->
+            <div id="propertiesContainer" class="row g-4">
+                <!-- Diisi dengan JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonial Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Testimoni Pelanggan</h2>
+            <p class="section-subtitle">Dengarkan pengalaman nyata dari pelanggan kami</p>
+
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="testimonial-card">
+                        <div class="stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p>"RUMAHKU sangat membantu saya menemukan rumah impian. Proses yang cepat dan transparan!"</p>
+                        <div class="testimonial-author">Budi Santoso, Jakarta</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="testimonial-card">
+                        <div class="stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p>"Sebagai penjual, RUMAHKU memberikan eksposur maksimal untuk properti saya. Pembeli mudah dihubungi."</p>
+                        <div class="testimonial-author">Siti Rahayu, Surabaya</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="testimonial-card">
+                        <div class="stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p>"Fitur chat langsung sangat memudahkan komunikasi. Transaksi sewa jadi lebih lancar!"</p>
+                        <div class="testimonial-author">Ahmad Hidayat, Bandung</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Articles Section -->
+    <section id="artikel" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title">Tips & Artikel Hunian</h2>
+            <p class="section-subtitle">Informasi bermanfaat untuk membantu keputusan Anda</p>
+
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="article-card">
+                        <div class="article-image">
+                            <img src="https://images.unsplash.com/photo-1570129477492-45d003cae584?w=400&h=300&fit=crop" alt="Tips Beli Rumah">
+                        </div>
+                        <div class="article-body">
+                            <span class="article-category">Tips Membeli</span>
+                            <h5 class="article-title">7 Tips Penting Sebelum Membeli Rumah</h5>
+                            <p class="article-excerpt">Panduan lengkap hal-hal yang perlu dipertimbangkan sebelum membeli rumah impian Anda...</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="article-card">
+                        <div class="article-image">
+                            <img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=400&h=300&fit=crop" alt="Desain Interior">
+                        </div>
+                        <div class="article-body">
+                            <span class="article-category">Desain</span>
+                            <h5 class="article-title">Tren Desain Interior Minimalis 2024</h5>
+                            <p class="article-excerpt">Eksplorasi tren desain interior modern yang dapat membuat rumah Anda lebih nyaman...</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="article-card">
+                        <div class="article-image">
+                            <img src="https://images.unsplash.com/photo-1554224311-beee415c15c7?w=400&h=300&fit=crop" alt="KPR">
+                        </div>
+                        <div class="article-body">
+                            <span class="article-category">Keuangan</span>
+                            <h5 class="article-title">Panduan Lengkap Perhitungan KPR</h5>
+                            <p class="article-excerpt">Pahami cara kerja KPR dan hitung cicilan rumah dengan strategi finansial yang tepat...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="tentang" class="section">
+        <div class="container">
+            <h2 class="section-title">Tentang RUMAHKU</h2>
+            
+            <div class="row g-4 align-items-center">
+                <div class="col-md-6">
+                    <img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=500&h=400&fit=crop" alt="About" class="img-fluid rounded-3" style="box-shadow: 0 10px 30px rgba(0,102,204,0.2);">
+                </div>
+                <div class="col-md-6">
+                    <h3 style="color: var(--primary-blue); margin-bottom: 1.5rem; font-weight: 700;">Misi Kami</h3>
+                    <p style="line-height: 1.8; color: #666; margin-bottom: 1rem;">
+                        RUMAHKU adalah platform properti terdepan yang menghubungkan penjual dan pembeli dengan cara yang lebih mudah, cepat, dan transparan. Kami berkomitmen untuk memberikan pengalaman terbaik dalam mencari, menjual, dan menyewa properti impian Anda.
+                    </p>
+                    <p style="line-height: 1.8; color: #666; margin-bottom: 2rem;">
+                        Dengan teknologi modern dan antarmuka yang user-friendly, RUMAHKU memastikan setiap transaksi properti berjalan lancar dan aman. Kami percaya bahwa setiap orang berhak mendapatkan rumah yang sesuai dengan impian dan kebutuhan mereka.
+                    </p>
+                    <div style="display: flex; gap: 2rem;">
+                        <div>
+                            <h4 style="color: var(--primary-blue); font-weight: 700;">10,000+</h4>
+                            <p style="color: #666;">Properti Terdaftar</p>
+                        </div>
+                        <div>
+                            <h4 style="color: var(--primary-blue); font-weight: 700;">50,000+</h4>
+                            <p style="color: #666;">Pengguna Aktif</p>
+                        </div>
+                        <div>
+                            <h4 style="color: var(--primary-blue); font-weight: 700;">5,000+</h4>
+                            <p style="color: #666;">Transaksi Sukses</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="kontak" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title">Hubungi Kami</h2>
+            <p class="section-subtitle">Kami siap membantu menjawab pertanyaan Anda</p>
+
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="dashboard-card text-center">
+
+    <!-- Footer -->
+<footer class="footer bg-dark text-white py-4">
+    <div class="container text-center">
+
+        <p class="mb-1">© 2025 RUMAHKU. All Rights Reserved.</p>
+
+        <p class="mb-0">
+            Dibuat oleh <strong>Endru Wahyu Nugroho</strong><br>
+            NIM: <strong>062302046</strong><br>
+            Prodi Bisnis Digital Semester 5
+        </p>
+
+    </div>
+</footer>
+
+    
+    
